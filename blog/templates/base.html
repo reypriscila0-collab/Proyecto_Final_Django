@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mi Blog</title>
+</head>
+
+<body>
+
+<nav>
+<a href="/">Home</a>
+<a href="/about/">About</a>
+<a href="/pages/">Pages</a>
+<a href="/accounts/login/">Login</a>
+<a href="/accounts/signup/">Registro</a>
+
+<form action="{% url 'logout' %}" method="post" style="display:inline;">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+</form>
+
+<a href="/mensajes/enviar/">Mensajes</a>
+</nav>
+
+<hr>
+
+{% block content %}
+
+{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Blog</h1>
+
+{% if posts %}
+    {% for post in posts %}
+        <h2>{{ post.titulo }}</h2>
+        <p>{{ post.subtitulo }}</p>
+
+        <a href="{% url 'detalle_post' post.id %}">Leer más</a>
+        <a href="{% url 'editar_post' post.id %}">Editar</a>
+        <a href="{% url 'borrar_post' post.id %}">Borrar</a>
+
+        <hr>
+    {% endfor %}
+{% else %}
+    <p>No hay páginas aún</p>
+{% endif %}
+
+{% endblock %}
